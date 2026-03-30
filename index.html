@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" id="mainHtml">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>عبد الهادي أبو دراز | معرض الأعمال</title>
+    
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.rtl.min.css" id="bootstrapRtl">
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;900&family=Outfit:wght@300;600;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <script src="https://unpkg.com/i18next@21.6.10/dist/umd/i18next.min.js"></script>
+
+    <style>
+        :root {
+            --primary-gradient: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            --glass-bg: rgba(255, 255, 255, 0.7);
+            --glass-border: rgba(255, 255, 255, 0.3);
+            --text-main: #2d3436;
+        }
+
+        body { 
+            font-family: 'Cairo', sans-serif; 
+            background: #0f172a; /* خلفية داكنة لتبرز تأثير الزجاج */
+            background-image: 
+                radial-gradient(at 0% 0%, hsla(253,16%,15%,1) 0, transparent 50%), 
+                radial-gradient(at 50% 0%, hsla(225,39%,25%,1) 0, transparent 50%), 
+                radial-gradient(at 100% 0%, hsla(339,49%,25%,1) 0, transparent 50%);
+            background-attachment: fixed;
+            min-height: 100vh;
+        }
+
+        .hero-card {
+            background: var(--glass-bg);
+            backdrop-filter: blur(20px);
+            border: 1px solid var(--glass-border);
+            border-radius: 40px;
+            padding: 60px;
+            margin-top: 120px;
+            text-align: center;
+        }
+
+        .project-item {
+            background: var(--glass-bg);
+            backdrop-filter: blur(10px);
+            border: 1px solid var(--glass-border);
+            border-radius: 30px;
+            overflow: hidden;
+            transition: 0.4s;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+        }
+        .project-item:hover { transform: translateY(-10px); background: rgba(255, 255, 255, 0.85); }
+
+        .project-img { height: 180px; width: 100%; object-fit: cover; }
+        
+        .project-body { padding: 25px; flex-grow: 1; display: flex; flex-direction: column; }
+        
+        /* الزر الجديد داخل الكارد */
+        .btn-view-project {
+            background: rgba(102, 126, 234, 0.1);
+            color: #667eea;
+            border: 1px solid rgba(102, 126, 234, 0.3);
+            border-radius: 12px;
+            padding: 10px 20px;
+            font-weight: 700;
+            text-decoration: none;
+            transition: 0.3s;
+            margin-top: auto; /* ليبقى دائماً في الأسفل */
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+        .btn-view-project:hover {
+            background: #667eea;
+            color: #fff;
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.3);
+        }
+
+        .lang-btn { background: #fff; border: none; padding: 8px 18px; border-radius: 50px; font-weight: bold; }
+        .lang-btn.active { background: #667eea; color: #fff; }
+
+        .btn-contact-main {
+            background: var(--primary-gradient);
+            color: white; border: none; padding: 15px 40px; border-radius: 50px; font-weight: 900;
+        }
+    </style>
+</head>
+<body>
+
+<nav class="navbar navbar-expand-lg fixed-top">
+    <div class="container text-white">
+        <strong class="fs-4">ABDELHADY<span style="color: #667eea;">.</span></strong>
+        <div class="ms-auto d-flex gap-2">
+            <button onclick="changeLanguage('ar')" class="lang-btn" id="btn-ar">العربية</button>
+            <button onclick="changeLanguage('en')" class="lang-btn" id="btn-en">EN</button>
+        </div>
+    </div>
+</nav>
+
+<div class="container pb-5">
+    <div class="hero-card">
+        <h1 class="display-4 fw-900" data-i18n="hero_title">مرحباً، أنا <span>عبد الهادي</span></h1>
+        <p class="lead text-muted mb-4" data-i18n="hero_sub">مطور أنظمة حجز رقمية متكاملة</p>
+        <a href="https://wa.me/972599137164" class="btn btn-contact-main" data-i18n="cta">تواصل معي الآن</a>
+    </div>
+
+    <div class="row mt-5 g-4">
+        <div class="col-md-4">
+            <div class="project-item">
+                <img src="https://images.unsplash.com/photo-1503951914875-452162b0f3f1?q=80&w=2070" class="project-img">
+                <div class="project-body">
+                    <h5 class="fw-bold mb-2" data-i18n="p1_t">نظام صالونات الحلاقة</h5>
+                    <p class="text-muted small mb-4" data-i18n="p1_d">نظام حجز مواعيد ذكي مع واجهة مستخدم فخمة.</p>
+                    <a href="https://draz380.github.io/ELITE-CUT/" class="btn-view-project">
+                        <span data-i18n="view_btn">عرض الموقع</span>
+                        <i class="fas fa-external-link-alt small"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="project-item">
+                <img src="https://images.unsplash.com/photo-1629909613654-28e377c37b09?q=80&w=2070" class="project-img">
+                <div class="project-body">
+                    <h5 class="fw-bold mb-2" data-i18n="p2_t">بوابة عيادات الأسنان</h5>
+                    <p class="text-muted small mb-4" data-i18n="p2_d">إدارة حجوزات المرضى وتنظيم المواعيد الطبية.</p>
+                    <a href="https://draz380.github.io/Trust-Blue/" class="btn-view-project">
+                        <span data-i18n="view_btn">عرض الموقع</span>
+                        <i class="fas fa-external-link-alt small"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="project-item">
+                <img src="https://images.unsplash.com/photo-1549317661-bd32c8ce0db2?q=80&w=2070" class="project-img">
+                <div class="project-body">
+                    <h5 class="fw-bold mb-2" data-i18n="p3_t">نظام حجز السيارات</h5>
+                    <p class="text-muted small mb-4" data-i18n="p3_d">منصة متكاملة لتأجير السيارات واختيار الموديلات.</p>
+                    <a href="https://draz380.github.io/taxi/" class="btn-view-project">
+                        <span data-i18n="view_btn">عرض الموقع</span>
+                        <i class="fas fa-external-link-alt small"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    const resources = {
+        ar: { translation: {
+            hero_title: "مرحباً، أنا <span>عبد الهادي</span>",
+            hero_sub: "خبير في بناء أنظمة الحجز الرقمية المتكاملة",
+            cta: "تواصل معي للعمل",
+            p1_t: "نظام صالونات الحلاقة", p1_d: "دقة في المواعيد وواجهة مستخدم جذابة.",
+            p2_t: "بوابة عيادات الأسنان", p2_d: "نظام طبي احترافي لتنظيم الحجوزات المرضية.",
+            p3_t: "نظام حجز السيارات", p3_d: "إدارة أساطيل السيارات وجدولة التأجير بسهولة.",
+            view_btn: "معاينة المشروع",
+            dir: "rtl"
+        }},
+        en: { translation: {
+            hero_title: "Hi, I'm <span>Abdelhady</span>",
+            hero_sub: "Expert in building integrated digital booking systems",
+            cta: "Let's Work Together",
+            p1_t: "Barber Shop System", p1_d: "Precise appointment scheduling and attractive UI.",
+            p2_t: "Dental Clinic Portal", p2_d: "Professional medical system for patient management.",
+            p3_t: "Car Rental System", p3_d: "Fleet management and easy rental scheduling.",
+            view_btn: "View Project",
+            dir: "ltr"
+        }}
+    };
+
+    i18next.init({ lng: 'ar', resources }, function(err, t) { updateContent(); });
+
+    function updateContent() {
+        document.querySelectorAll('[data-i18n]').forEach(element => {
+            element.innerHTML = i18next.t(element.getAttribute('data-i18n'));
+        });
+        const dir = i18next.t('dir');
+        document.getElementById('mainHtml').dir = dir;
+        document.getElementById('bootstrapRtl').href = dir === 'rtl' 
+            ? "https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.rtl.min.css"
+            : "https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css";
+        
+        document.querySelectorAll('.lang-btn').forEach(btn => {
+            btn.classList.toggle('active', btn.id === `btn-${i18next.language}`);
+        });
+    }
+
+    function changeLanguage(lng) { i18next.changeLanguage(lng, updateContent); }
+</script>
+
+</body>
+</html>
